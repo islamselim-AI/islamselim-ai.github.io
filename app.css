@@ -10345,6 +10345,298 @@ html { scroll-behavior: smooth; }
 .about-scene img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 40%; border-radius: 20px; box-shadow: 0 16px 38px rgba(11, 31, 75, .14); }
 @media (max-width: 760px) { .about-scene { margin-block-start: 18px; } .about-scene img { aspect-ratio: 4 / 3; border-radius: 16px; } }
 
+
+/* ---------- real photos (approved Dec 17) ---------- */
+@media (min-width: 1001px) { .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); } }
+.photo-band { padding: clamp(22px, 3vw, 38px) 0 0; }
+.group-strip { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px); }
+.group-strip figure { margin: 0; }
+.group-strip img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 34%; border-radius: 20px; box-shadow: 0 16px 38px rgba(11, 31, 75, .14); }
+@media (max-width: 760px) { .group-strip img { aspect-ratio: 4 / 3; border-radius: 16px; } }
+.wide-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 32%; border-radius: 24px; box-shadow: 0 18px 44px rgba(11, 31, 75, .14); }
+.teach-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(22px, 3.4vw, 46px); align-items: center; }
+.teach-media { margin: 0; }
+.teach-media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 38%; border-radius: 20px; box-shadow: 0 16px 38px rgba(11, 31, 75, .16); }
+.teach-copy .sec-title { margin-block-start: 4px; }
+@media (max-width: 900px) { .teach-grid { grid-template-columns: 1fr; } .teach-media { order: -1; } }
+@media (max-width: 760px) {
+  .hero-media img { border-radius: 18px; }
+  .group-strip { grid-template-columns: 1fr; }
+}
+
+/* ---------- mobile nav: wrap instead of clipping ---------- */
+@media (max-width: 760px) {
+  .site-nav { flex-wrap: wrap; overflow: visible; gap: 4px; justify-content: center; }
+  .site-nav a { padding: 7px 12px; font-size: 16px; }
+}
+@media (max-width: 430px) {
+  .site-nav { gap: 2px; }
+  .site-nav a { padding: 6px 8px; font-size: 14px; }
+}
+
+/* ---------- lecture clips page ---------- */
+.lecture-grid { display: grid; gap: 18px; grid-template-columns: 1fr; margin-block-start: 6px; }
+@media (min-width: 900px) { .lecture-grid { grid-template-columns: 1fr 1fr; } }
+.lecture-card { padding: 14px; }
+.lecture-card:hover { transform: none; }
+.lecture-media { border-radius: 12px; overflow: hidden; background: #0b1f4b; line-height: 0; }
+.lecture-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.lecture-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 14px 4px 0; }
+.lecture-head h3 { margin: 0 !important; font-size: 19px; line-height: 28px; color: var(--v2-navy); }
+.lecture-dur { flex: none; font-size: 13px; line-height: 20px; font-weight: 700; color: #2a4f8f; background: var(--v2-sky); border-radius: 999px; padding: 3px 10px; font-variant-numeric: tabular-nums; }
+.lecture-card > p { margin: 8px 4px 4px; font-size: 16px; line-height: 28px; color: var(--v2-ink-2); }
+
+/* ---------- motion pass (Dec 17): page enter, hover, reduced-motion ---------- */
+html { scroll-behavior: smooth; }
+/* page enter: slide only (no opacity) so nothing flashes white on load */
+@media (prefers-reduced-motion: no-preference) {
+  main.file-card { animation: pageIn .38s cubic-bezier(.22, .61, .36, 1) both; }
+  .phead-label, .phead-title, .phead-lead { animation: pageIn .46s cubic-bezier(.22, .61, .36, 1) both; }
+  .phead-title { animation-delay: .05s; }
+  .phead-lead { animation-delay: .1s; }
+  .hero-copy > * { animation: pageIn .5s cubic-bezier(.22, .61, .36, 1) both; }
+  .hero-copy > *:nth-child(2) { animation-delay: .06s; }
+  .hero-copy > *:nth-child(3) { animation-delay: .12s; }
+  .hero-copy > *:nth-child(4) { animation-delay: .18s; }
+}
+@keyframes pageIn { from { transform: translateY(10px); } to { transform: none; } }
+.site-nav a { transition: background-color .16s ease, color .16s ease; }
+.group-strip figure { overflow: hidden; border-radius: 20px; }
+.group-strip img { transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
+.group-strip figure:hover img { transform: scale(1.02); }
+.lecture-card { transition: box-shadow .2s ease, border-color .2s ease; }
+.lecture-card:hover { box-shadow: 0 18px 40px rgba(11, 31, 75, .12); border-color: var(--v2-sky-2); }
+.exp-item, .fact, .contact-card { transition: transform .18s ease, box-shadow .18s ease; }
+.exp-item:hover, .contact-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(11, 31, 75, .1); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  main.file-card, .phead-label, .phead-title, .phead-lead, .hero-copy > * { animation: none !important; }
+  .group-strip img, .lecture-card, .exp-item, .fact, .contact-card, .site-nav a, .card, .btn-pill { transition: none !important; }
+  .group-strip figure:hover img, .exp-item:hover, .contact-card:hover, .lecture-card:hover, .card:hover, .btn-pill:hover { transform: none !important; }
+}
+/* ---------- header + nav (Dec 17): wide, roomy, big type ---------- */
+.site-head-in { max-width: 1240px; padding: 16px 28px; gap: 26px; flex-wrap: nowrap; align-items: center; }
+.site-brand { font-size: 24px; }
+.site-head-tools { display: flex; align-items: center; gap: 14px; margin-inline-start: auto; }
+.site-nav { gap: 6px; margin-inline-start: 0; flex-wrap: nowrap; }
+.site-nav a { font-size: 18px; line-height: 26px; padding: 12px 20px; }
+.site-lang .isl-lang { font-size: 15px; line-height: 20px; padding: 8px 14px; }
+.site-burger { display: none; }
+
+@media (max-width: 1180px) {
+  .site-head-in { gap: 16px; padding: 14px 20px; }
+  .site-nav a { font-size: 17px; padding: 11px 14px; }
+}
+
+/* ---------- mobile: one clean menu button ---------- */
+@media (max-width: 1080px) {
+  .site-head-in { padding: 12px 16px; gap: 12px; flex-wrap: nowrap; }
+  .site-brand { font-size: 20px; }
+  .site-head-tools { gap: 10px; }
+  .site-lang .isl-lang { font-size: 14px; padding: 7px 11px; }
+  .site-burger { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--v2-sky-2); background: #fff; cursor: pointer; padding: 0; }
+  .site-burger .burger-box { display: block; width: 22px; }
+  .site-burger i { display: block; width: 22px; height: 2px; margin: 4px 0; border-radius: 2px; background: var(--v2-navy); transition: transform .2s ease, opacity .2s ease; }
+  .site-head.menu-open .site-burger i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .site-head.menu-open .site-burger i:nth-child(2) { opacity: 0; }
+  .site-head.menu-open .site-burger i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .site-head:not(.menu-open) .site-nav { display: none; }
+  .site-head.menu-open .site-nav:not([hidden]) {
+    display: flex; flex-direction: column; gap: 2px;
+    position: absolute; inset-inline: 0; top: 100%;
+    background: #fff; border-bottom: 1px solid var(--v2-line);
+    padding: 10px 14px 16px; box-shadow: 0 24px 44px rgba(11, 31, 75, .16);
+  }
+  .site-head.menu-open .site-nav a { font-size: 19px; line-height: 26px; padding: 15px 18px; border-radius: 14px; text-align: start; }
+  .site-head.menu-open .site-nav a[aria-current="page"] { background: var(--v2-navy); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-burger i { transition: none !important; }
+}
+/* language switch inside the mobile menu */
+.menu-lang { display: none; }
+
+@media (max-width: 1080px) {
+  .site-head-tools .site-lang { display: none; }
+  .site-head.menu-open .site-nav .menu-lang {
+    display: flex; gap: 10px; align-items: center;
+    margin-block-start: 8px; padding: 14px 6px 4px;
+    border-top: 1px solid var(--v2-line);
+  }
+  .site-head.menu-open .site-nav .menu-lang .isl-lang {
+    flex: 1; font-size: 17px; line-height: 24px; padding: 12px 16px; border-radius: 12px;
+  }
+}
+
+/* --- hero uses the online-session photo (4:3) --- */
+.hero-media img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
+
+/* --- small portrait beside the about text --- */
+.about-head { display: flex; align-items: center; gap: 18px; margin-block-end: 18px; }
+.about-portrait { margin: 0; flex: none; }
+.about-portrait img { display: block; width: 168px; height: 168px; object-fit: cover; object-position: 50% 22%; border-radius: 20px; box-shadow: 0 12px 28px rgba(11, 31, 75, .16); border: 1px solid var(--v2-line); }
+.about-head .sec-title { margin: 0; }
+@media (max-width: 640px) {
+  .about-head { gap: 14px; margin-block-end: 14px; }
+  .about-portrait img { width: 112px; height: 112px; border-radius: 16px; }
+}
+
+/* --- teaching band, text only --- */
+.teach-only { max-width: 760px; margin-inline: auto; text-align: center; }
+.teach-only .sec-lead { margin-inline: auto; }
+.teach-only .sec-label, .teach-only .sec-title { text-align: center; }
+
+/* ---------- Dec 17: classroom scene under the bio, teach band image ---------- */
+.about-scene { margin: 22px 0 0; }
+.about-scene img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 40%; border-radius: 20px; box-shadow: 0 16px 38px rgba(11, 31, 75, .14); }
+@media (max-width: 760px) { .about-scene { margin-block-start: 18px; } .about-scene img { aspect-ratio: 4 / 3; border-radius: 16px; } }
+
+
+/* ---------- real photos (approved Dec 17) ---------- */
+@media (min-width: 1001px) { .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); } }
+.photo-band { padding: clamp(22px, 3vw, 38px) 0 0; }
+.group-strip { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px); }
+.group-strip figure { margin: 0; }
+.group-strip img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 34%; border-radius: 20px; box-shadow: 0 16px 38px rgba(11, 31, 75, .14); }
+@media (max-width: 760px) { .group-strip img { aspect-ratio: 4 / 3; border-radius: 16px; } }
+.wide-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 32%; border-radius: 24px; box-shadow: 0 18px 44px rgba(11, 31, 75, .14); }
+.teach-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(22px, 3.4vw, 46px); align-items: center; }
+.teach-media { margin: 0; }
+.teach-media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 38%; border-radius: 20px; box-shadow: 0 16px 38px rgba(11, 31, 75, .16); }
+.teach-copy .sec-title { margin-block-start: 4px; }
+@media (max-width: 900px) { .teach-grid { grid-template-columns: 1fr; } .teach-media { order: -1; } }
+@media (max-width: 760px) {
+  .hero-media img { border-radius: 18px; }
+  .group-strip { grid-template-columns: 1fr; }
+}
+
+/* ---------- mobile nav: wrap instead of clipping ---------- */
+@media (max-width: 760px) {
+  .site-nav { flex-wrap: wrap; overflow: visible; gap: 4px; justify-content: center; }
+  .site-nav a { padding: 7px 12px; font-size: 16px; }
+}
+@media (max-width: 430px) {
+  .site-nav { gap: 2px; }
+  .site-nav a { padding: 6px 8px; font-size: 14px; }
+}
+
+/* ---------- lecture clips page ---------- */
+.lecture-grid { display: grid; gap: 18px; grid-template-columns: 1fr; margin-block-start: 6px; }
+@media (min-width: 900px) { .lecture-grid { grid-template-columns: 1fr 1fr; } }
+.lecture-card { padding: 14px; }
+.lecture-card:hover { transform: none; }
+.lecture-media { border-radius: 12px; overflow: hidden; background: #0b1f4b; line-height: 0; }
+.lecture-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.lecture-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 14px 4px 0; }
+.lecture-head h3 { margin: 0 !important; font-size: 19px; line-height: 28px; color: var(--v2-navy); }
+.lecture-dur { flex: none; font-size: 13px; line-height: 20px; font-weight: 700; color: #2a4f8f; background: var(--v2-sky); border-radius: 999px; padding: 3px 10px; font-variant-numeric: tabular-nums; }
+.lecture-card > p { margin: 8px 4px 4px; font-size: 16px; line-height: 28px; color: var(--v2-ink-2); }
+
+/* ---------- motion pass (Dec 17): page enter, hover, reduced-motion ---------- */
+html { scroll-behavior: smooth; }
+/* page enter: slide only (no opacity) so nothing flashes white on load */
+@media (prefers-reduced-motion: no-preference) {
+  main.file-card { animation: pageIn .38s cubic-bezier(.22, .61, .36, 1) both; }
+  .phead-label, .phead-title, .phead-lead { animation: pageIn .46s cubic-bezier(.22, .61, .36, 1) both; }
+  .phead-title { animation-delay: .05s; }
+  .phead-lead { animation-delay: .1s; }
+  .hero-copy > * { animation: pageIn .5s cubic-bezier(.22, .61, .36, 1) both; }
+  .hero-copy > *:nth-child(2) { animation-delay: .06s; }
+  .hero-copy > *:nth-child(3) { animation-delay: .12s; }
+  .hero-copy > *:nth-child(4) { animation-delay: .18s; }
+}
+@keyframes pageIn { from { transform: translateY(10px); } to { transform: none; } }
+.site-nav a { transition: background-color .16s ease, color .16s ease; }
+.group-strip figure { overflow: hidden; border-radius: 20px; }
+.group-strip img { transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
+.group-strip figure:hover img { transform: scale(1.02); }
+.lecture-card { transition: box-shadow .2s ease, border-color .2s ease; }
+.lecture-card:hover { box-shadow: 0 18px 40px rgba(11, 31, 75, .12); border-color: var(--v2-sky-2); }
+.exp-item, .fact, .contact-card { transition: transform .18s ease, box-shadow .18s ease; }
+.exp-item:hover, .contact-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(11, 31, 75, .1); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  main.file-card, .phead-label, .phead-title, .phead-lead, .hero-copy > * { animation: none !important; }
+  .group-strip img, .lecture-card, .exp-item, .fact, .contact-card, .site-nav a, .card, .btn-pill { transition: none !important; }
+  .group-strip figure:hover img, .exp-item:hover, .contact-card:hover, .lecture-card:hover, .card:hover, .btn-pill:hover { transform: none !important; }
+}
+/* ---------- header + nav (Dec 17): wide, roomy, big type ---------- */
+.site-head-in { max-width: 1240px; padding: 16px 28px; gap: 26px; flex-wrap: nowrap; align-items: center; }
+.site-brand { font-size: 24px; }
+.site-head-tools { display: flex; align-items: center; gap: 14px; margin-inline-start: auto; }
+.site-nav { gap: 6px; margin-inline-start: 0; flex-wrap: nowrap; }
+.site-nav a { font-size: 18px; line-height: 26px; padding: 12px 20px; }
+.site-lang .isl-lang { font-size: 15px; line-height: 20px; padding: 8px 14px; }
+.site-burger { display: none; }
+
+@media (max-width: 1180px) {
+  .site-head-in { gap: 16px; padding: 14px 20px; }
+  .site-nav a { font-size: 17px; padding: 11px 14px; }
+}
+
+/* ---------- mobile: one clean menu button ---------- */
+@media (max-width: 1080px) {
+  .site-head-in { padding: 12px 16px; gap: 12px; flex-wrap: nowrap; }
+  .site-brand { font-size: 20px; }
+  .site-head-tools { gap: 10px; }
+  .site-lang .isl-lang { font-size: 14px; padding: 7px 11px; }
+  .site-burger { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--v2-sky-2); background: #fff; cursor: pointer; padding: 0; }
+  .site-burger .burger-box { display: block; width: 22px; }
+  .site-burger i { display: block; width: 22px; height: 2px; margin: 4px 0; border-radius: 2px; background: var(--v2-navy); transition: transform .2s ease, opacity .2s ease; }
+  .site-head.menu-open .site-burger i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .site-head.menu-open .site-burger i:nth-child(2) { opacity: 0; }
+  .site-head.menu-open .site-burger i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .site-head:not(.menu-open) .site-nav { display: none; }
+  .site-head.menu-open .site-nav:not([hidden]) {
+    display: flex; flex-direction: column; gap: 2px;
+    position: absolute; inset-inline: 0; top: 100%;
+    background: #fff; border-bottom: 1px solid var(--v2-line);
+    padding: 10px 14px 16px; box-shadow: 0 24px 44px rgba(11, 31, 75, .16);
+  }
+  .site-head.menu-open .site-nav a { font-size: 19px; line-height: 26px; padding: 15px 18px; border-radius: 14px; text-align: start; }
+  .site-head.menu-open .site-nav a[aria-current="page"] { background: var(--v2-navy); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-burger i { transition: none !important; }
+}
+/* language switch inside the mobile menu */
+.menu-lang { display: none; }
+
+@media (max-width: 1080px) {
+  .site-head-tools .site-lang { display: none; }
+  .site-head.menu-open .site-nav .menu-lang {
+    display: flex; gap: 10px; align-items: center;
+    margin-block-start: 8px; padding: 14px 6px 4px;
+    border-top: 1px solid var(--v2-line);
+  }
+  .site-head.menu-open .site-nav .menu-lang .isl-lang {
+    flex: 1; font-size: 17px; line-height: 24px; padding: 12px 16px; border-radius: 12px;
+  }
+}
+
+/* --- hero uses the online-session photo (4:3) --- */
+.hero-media img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
+
+/* --- small portrait beside the about text --- */
+.about-head { display: flex; align-items: center; gap: 18px; margin-block-end: 18px; }
+.about-portrait { margin: 0; flex: none; }
+.about-portrait img { display: block; width: 168px; height: 168px; object-fit: cover; object-position: 50% 22%; border-radius: 20px; box-shadow: 0 12px 28px rgba(11, 31, 75, .16); border: 1px solid var(--v2-line); }
+.about-head .sec-title { margin: 0; }
+@media (max-width: 640px) {
+  .about-head { gap: 14px; margin-block-end: 14px; }
+  .about-portrait img { width: 112px; height: 112px; border-radius: 16px; }
+}
+
+/* --- teaching band, text only --- */
+.teach-only { max-width: 760px; margin-inline: auto; text-align: center; }
+.teach-only .sec-lead { margin-inline: auto; }
+.teach-only .sec-label, .teach-only .sec-title { text-align: center; }
+
+/* ---------- Dec 17: classroom scene under the bio, teach band image ---------- */
+.about-scene { margin: 22px 0 0; }
+.about-scene img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 40%; border-radius: 20px; box-shadow: 0 16px 38px rgba(11, 31, 75, .14); }
+@media (max-width: 760px) { .about-scene { margin-block-start: 18px; } .about-scene img { aspect-ratio: 4 / 3; border-radius: 16px; } }
+
 /* ===================== SITE v2 ===================== */
 :root {
   --v2-navy: #0b1f4b;
