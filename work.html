@@ -1,25 +1,28 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>من نماذج الأعمال — إسلام سليم</title><meta name="description" content="مشاريع ومواد عملتها بنفسي: كشف COVID من الأشعة، تحليل إحصائي، مواد تدريبية، وهذا الموقع."><meta property="og:title" content="من نماذج الأعمال — إسلام سليم"><meta property="og:type" content="profile"><meta property="og:image" content="assets/site-portrait.jpg"><link rel="icon" href="assets/assets-LOSTXBUE.jpg"><link rel="stylesheet" href="app.css?v=db83a370"><style>html,body{margin:0}main.file-card[hidden],[data-lang][hidden],.isl-panel-slot[hidden]{display:none !important}</style><noscript><style>@media (max-width: 1080px){.site-head .site-nav:not([hidden]){display:flex !important;flex-direction:column;position:static;padding:6px 16px 14px}.site-head-tools .site-lang{display:flex}.site-burger{display:none}}</style></noscript><style>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>من نماذج الأعمال — إسلام سليم</title><meta name="description" content="مشاريع ومواد عملتها بنفسي: كشف COVID من الأشعة، تحليل إحصائي، مواد تدريبية، وهذا الموقع."><meta property="og:title" content="من نماذج الأعمال — إسلام سليم"><meta property="og:type" content="profile"><meta property="og:image" content="assets/site-portrait.jpg"><link rel="icon" href="assets/assets-LOSTXBUE.jpg"><link rel="stylesheet" href="app.css?v=c3d2"><style>html,body{margin:0}main.file-card[hidden],[data-lang][hidden],.isl-panel-slot[hidden]{display:none !important}</style><noscript><style>@media (max-width: 1080px){.site-head .site-nav:not([hidden]){display:flex !important;flex-direction:column;position:static;padding:6px 16px 14px}.site-head-tools .site-lang{display:flex}.site-burger{display:none}}</style></noscript><style>
 /* work samples: sites slider */
 .samples-band .samples-lead{margin:8px 0 0;font-size:17px;line-height:30px;color:var(--v2-ink-2)}
 .sl-slider{margin-block-start:22px}
-.sl-view{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding-block-end:4px}
+.sl-view{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:14px 0 12px;cursor:grab}
 .sl-view::-webkit-scrollbar{display:none}
-.sl-track{display:flex;gap:18px;margin:0;padding:0;list-style:none}
-.sl-item{flex:0 0 45%;min-width:0;scroll-snap-align:start}
-.sl-card{display:block;height:100%;background:#fff;border:1px solid var(--v2-line);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(11,31,75,.06);text-decoration:none}
-.sl-shot{display:block;aspect-ratio:8/5;overflow:hidden;background:#f5f9ff;border-block-end:1px solid var(--v2-line)}
+.sl-track{display:flex;gap:38px;margin:0;padding:0;list-style:none}
+.sl-view.is-dragging{cursor:grabbing;scroll-behavior:auto}
+.sl-item{flex:0 0 45%;min-width:0;scroll-snap-align:center;transform-origin:50% 50%;transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .45s ease}
+.sl-view.is-dragging .sl-item{transition:none}
+.sl-card{display:block;height:100%;background:linear-gradient(180deg,#fff 0%,#f8fbff 100%);border:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 34px rgba(11,31,75,.13),0 4px 10px rgba(11,31,75,.07),inset 0 1px 0 rgba(255,255,255,.9);text-decoration:none;transition:box-shadow .28s ease,transform .28s ease}
+.sl-shot{display:block;aspect-ratio:8/5;overflow:hidden;background:#f5f9ff}
 .sl-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 .sl-body{display:block;padding:16px 18px 18px}
 .sl-name{display:block;font-family:var(--file-font-display);font-size:21px;line-height:1.3;color:var(--v2-navy);font-weight:700}
 .sl-desc{display:block;margin-block-start:6px;font-size:16px;line-height:26px;color:var(--v2-ink-2)}
-.sl-card:hover{border-color:var(--v2-sky-2);box-shadow:0 18px 40px rgba(11,31,75,.14)}
+.sl-card:hover{box-shadow:0 28px 54px rgba(11,31,75,.20),0 6px 14px rgba(11,31,75,.10),inset 0 1px 0 rgba(255,255,255,.95);transform:translateY(-4px)}
 .sl-dots{display:flex;gap:2px;justify-content:center;margin-block-start:14px}
 .sl-dot{width:30px;height:30px;padding:10px;border:0;background:#9fcdf5;background-clip:content-box;border-radius:999px;cursor:pointer}
 .sl-dot[aria-current="true"]{width:46px;background:#1d5fd1}
 .sl-dot:focus-visible{outline:2px solid #1d5fd1;outline-offset:2px}
 @media (max-width:760px){
   .sl-item{flex-basis:84%}
-  .sl-track{gap:12px}
+  .sl-track{gap:21px}
+  .sl-view{padding:12px 0 10px}
   .sl-name{font-size:19px}
   .sl-desc{font-size:15px;line-height:24px}
   .sl-body{padding:13px 15px 15px}
@@ -98,8 +101,7 @@
   window.addEventListener('resize', function () { if (window.innerWidth > 1080) close(); });
   if (/[?&]menu=1/.test(location.search)) open();
 })();
-</script><script>
-(function () {
+</script><script>(function () {
   var AUTO_MS = 4200;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   [].forEach.call(document.querySelectorAll('[data-slider]'), function (root) {
@@ -109,6 +111,8 @@
     if (!view || items.length < 2) return;
     var rtl = getComputedStyle(view).direction === 'rtl';
     var idx = 0, timer = null, held = false, raf = null;
+    var drag = null, moved = 0, momentumId = null, resumeTimer = null;
+
     function maxScroll() { return Math.max(0, view.scrollWidth - view.clientWidth); }
     function clamp(v) { var m = maxScroll(); return rtl ? Math.max(-m, Math.min(0, v)) : Math.max(0, Math.min(m, v)); }
     function offsetOf(el) {
@@ -153,19 +157,95 @@
     }
     function start() { stop(); if (reduce) return; timer = setInterval(step, AUTO_MS); }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    view.addEventListener('scroll', function () {
+    function holdFor(ms) {
+      held = true;
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { held = false; resumeTimer = null; }, ms);
+    }
+
+    /* gentle motion while the strip moves: cards away from the middle sit a little lower, smaller and softer */
+    function paint() {
+      if (reduce) return;
+      var vr = view.getBoundingClientRect();
+      var centre = vr.left + vr.width / 2;
+      var half = vr.width / 2 || 1;
+      items.forEach(function (it) {
+        var r = it.getBoundingClientRect();
+        var p = Math.min(1, Math.abs((r.left + r.width / 2) - centre) / half);
+        it.style.transform = 'translateY(' + (p * 4).toFixed(2) + 'px) scale(' + (1 - 0.05 * p).toFixed(4) + ')';
+        it.style.opacity = (1 - 0.10 * p).toFixed(3);
+      });
+    }
+    function onScroll() {
       if (raf) return;
-      raf = requestAnimationFrame(function () { raf = null; setActive(nearestItem()); });
-    }, { passive: true });
-    view.addEventListener('pointerenter', function () { held = true; });
-    view.addEventListener('pointerleave', function () { held = false; });
+      raf = requestAnimationFrame(function () { raf = null; paint(); setActive(nearestItem()); });
+    }
+    view.addEventListener('scroll', onScroll, { passive: true });
+
+    /* drag to slide, with a little momentum and a snap back onto a card */
+    function stopMomentum() { if (momentumId) { cancelAnimationFrame(momentumId); momentumId = null; } }
+    function snap() {
+      stopMomentum();
+      var s = stops(), best = s[0], d = Infinity;
+      s.forEach(function (t) { var dd = Math.abs(t - view.scrollLeft); if (dd < d) { d = dd; best = t; } });
+      scrollToPos(best);
+    }
+    view.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') { holdFor(3000); return; }
+      if (e.button !== 0) return;
+      stopMomentum(); stop();
+      held = true; moved = 0;
+      drag = { x: e.clientX, start: view.scrollLeft, lastX: e.clientX, lastT: performance.now(), v: 0 };
+      view.classList.add('is-dragging');
+      try { view.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    view.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (Math.abs(dx) > moved) moved = Math.abs(dx);
+      view.scrollLeft = clamp(rtl ? drag.start + dx : drag.start - dx);
+      var now = performance.now(), dt = now - drag.lastT;
+      if (dt > 0) drag.v = (e.clientX - drag.lastX) / dt;
+      drag.lastX = e.clientX; drag.lastT = now;
+      if (e.cancelable) e.preventDefault();
+    });
+    function endDrag(e) {
+      if (!drag) return;
+      var v = drag.v;
+      drag = null;
+      view.classList.remove('is-dragging');
+      try { view.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (!reduce && Math.abs(v) > 0.05) {
+        var speed = v * 16 * 1.6;
+        (function fling() {
+          speed *= 0.94;
+          if (Math.abs(speed) < 0.6) { snap(); return; }
+          var before = view.scrollLeft;
+          view.scrollLeft = clamp(view.scrollLeft + (rtl ? speed : -speed));
+          if (view.scrollLeft === before) { snap(); return; }
+          momentumId = requestAnimationFrame(fling);
+        })();
+      } else {
+        snap();
+      }
+      holdFor(2600);
+    }
+    view.addEventListener('pointerup', endDrag);
+    view.addEventListener('pointercancel', endDrag);
+    view.addEventListener('click', function (e) {
+      if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; }
+    }, true);
+
+    view.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') held = true; });
+    view.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch' && !drag) holdFor(2600); });
     view.addEventListener('focusin', function () { held = true; });
-    view.addEventListener('focusout', function () { held = false; });
+    view.addEventListener('focusout', function () { holdFor(2000); });
     view.addEventListener('touchstart', function () { held = true; }, { passive: true });
-    view.addEventListener('touchend', function () { setTimeout(function () { held = false; }, 3000); }, { passive: true });
+    view.addEventListener('touchend', function () { holdFor(3000); }, { passive: true });
     dots.forEach(function (d, i) {
       d.addEventListener('click', function () { goTo(i); start(); });
     });
+    paint();
     start();
   });
 })();
