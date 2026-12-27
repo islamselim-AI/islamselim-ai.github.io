@@ -11456,8 +11456,3 @@ html { scroll-behavior: smooth; }
 .feature-flip .feature-body { order: 0; }
 .feature-flip .feature-media { order: 1; }
 .feature-flip .covid-results { order: 2; }
-
-/* full name line at the very top of every page, quiet like the footer line */
-.top-name { background: var(--v2-paper); color: var(--v2-navy); border-bottom: 1px solid var(--v2-line); text-align: center; padding: 9px 16px; }
-.top-name p { margin: 0; font-size: 16px; line-height: 24px; }
-.top-name .top-name-alt { color: #6b7ea6; }
