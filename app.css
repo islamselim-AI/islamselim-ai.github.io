@@ -11451,3 +11451,8 @@ html { scroll-behavior: smooth; }
 .covid-caveat { margin: 0; font-size: 14px; line-height: 23px; color: #6b7ea6; }
 .covid-shot-media { margin-block-start: 18px; }
 .covid-curves { max-width: 980px; margin-inline: auto; }
+
+/* COVID card: text first, images second, on desktop and on phones, in both text directions */
+.feature-flip .feature-body { order: 0; }
+.feature-flip .feature-media { order: 1; }
+.feature-flip .covid-results { order: 2; }
