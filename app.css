@@ -11439,3 +11439,6 @@ html { scroll-behavior: smooth; }
   .card, .facts-card, .contact-card, .lecture-card { transition: none; }
   .card:hover, .facts-card:hover, .contact-card:hover, .lecture-card:hover { transform: none; }
 }
+
+/* featured card: image column centred against the taller text column */
+.feature-media { align-self: center; }
