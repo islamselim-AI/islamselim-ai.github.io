@@ -11441,4 +11441,13 @@ html { scroll-behavior: smooth; }
 }
 
 /* featured card: image column centred against the taller text column */
-.feature-media { align-self: center; }
+.feature-media { align-self: start; }
+
+/* COVID card: result figures */
+.covid-results { grid-column: 1 / -1; margin-block-start: 24px; padding-block-start: 22px; border-top: 1px solid var(--v2-line); display: grid; gap: 20px; }
+.covid-shot { margin: 0; }
+.covid-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--v2-line); border-radius: 12px; background: #fff; }
+.covid-shot figcaption { margin-block-start: 8px; font-size: 14px; line-height: 23px; color: var(--v2-ink-2); }
+.covid-caveat { margin: 0; font-size: 14px; line-height: 23px; color: #6b7ea6; }
+.covid-shot-media { margin-block-start: 18px; }
+.covid-curves { max-width: 980px; margin-inline: auto; }
